@@ -25,6 +25,17 @@ Then open `http://localhost:8080` in Chrome, Edge, Safari, or Firefox and click 
 
 Mouse and touch dragging/flinging also works anytime as a fallback.
 
+## Iron Suit Mode (`iron.html`)
+
+Click **Iron Suit Mode** in the top bar (or open `http://localhost:8080/iron.html`) for full-body flight, snap-to-suit armor assembly, and palm repulsor blasts powered by MediaPipe Pose + Hand Landmarker:
+
+| Control | Action |
+| --- | --- |
+| **Finger Snap** (Thumb + Middle flick, optional **Mic Snap**, or `E`) | Toggle the suit **on / off** with piece-by-piece armor assembly & retraction |
+| **Lean Left / Right** (`A`/`D` or `←`/`→`) | Bank and steer across altitude zones |
+| **Arms Down / Out** (`W`/`↑`/`Space`, `Shift` boost) | Hover, climb, and ignite afterburner jets |
+| **Open Palm Raised** (or Click / `Q` / `R`) | Charge and fire palm repulsor blasts at sky targets |
+
 ## Privacy
 
-All video frames are processed locally inside your browser; nothing is recorded or uploaded.
+All video and microphone frames are processed locally inside your browser; nothing is recorded or uploaded.
