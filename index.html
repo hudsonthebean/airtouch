@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Control floating physics objects with your fingers using real-time webcam hand tracking powered by MediaPipe." />
+  <title>AirTouch — Finger &amp; Hand Physics Control</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <!-- Full-viewport interactive stage -->
+    <section class="stage-container" aria-label="Interactive camera physics stage">
+      <video id="webcam" playsinline muted autoplay></video>
+      <canvas id="stage"></canvas>
+
+      <!-- Floating top bar -->
+      <header class="topbar">
+        <div class="brand">
+          <h1>AirTouch</h1>
+          <span class="status-pill" id="statusPill" role="status" aria-live="polite">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">Mouse ready · Click Start Camera</span>
+          </span>
+        </div>
+
+        <div class="top-actions">
+          <button id="guideToggleBtn" class="btn btn-subtle" type="button" aria-expanded="false" aria-controls="gestureDrawer">
+            Gestures
+          </button>
+          <button id="cameraBtn" class="btn btn-primary" type="button">
+            Start Camera
+          </button>
+        </div>
+      </header>
+
+      <!-- Live gesture drawer (collapsible) -->
+      <aside id="gestureDrawer" class="gesture-drawer" hidden>
+        <div class="gesture-row">
+          <span class="gesture-key">Pinch</span>
+          <span class="gesture-desc">Grab, move &amp; throw any object</span>
+        </div>
+        <div class="gesture-row">
+          <span class="gesture-key">2-Hand Pinch</span>
+          <span class="gesture-desc">Resize &amp; rotate an object in mid-air</span>
+        </div>
+        <div class="gesture-row">
+          <span class="gesture-key">Point</span>
+          <span class="gesture-desc">Magnetic attract with index fingertip</span>
+        </div>
+        <div class="gesture-row">
+          <span class="gesture-key">Open Palm</span>
+          <span class="gesture-desc">Push &amp; scatter nearby objects</span>
+        </div>
+        <div class="gesture-row">
+          <span class="gesture-key">Fist</span>
+          <span class="gesture-desc">Create a swirling gravity vortex</span>
+        </div>
+        <div class="gesture-row">
+          <span class="gesture-key">Peace Sign</span>
+          <span class="gesture-desc">Spawn a new object between fingers</span>
+        </div>
+      </aside>
+
+      <!-- Center message when camera isn't started yet -->
+      <div id="welcomeOverlay" class="welcome-card">
+        <h2>Move objects with your fingers</h2>
+        <p>Use your webcam to pinch, throw, resize, swirl, and spawn objects in real time with both hands — processed locally in your browser.</p>
+        <div class="welcome-actions">
+          <button id="welcomeStartBtn" class="btn btn-primary btn-lg" type="button">Enable Camera &amp; Track Hands</button>
+          <button id="welcomeTryBtn" class="btn btn-subtle btn-lg" type="button">Play with Mouse / Touch</button>
+        </div>
+        <p class="welcome-note" id="errorNote" hidden></p>
+      </div>
+
+      <!-- Compact live HUD pills -->
+      <div class="hud-left" id="hudLeft" aria-hidden="true">
+        <span class="hud-chip" id="handChip">0 hands</span>
+        <span class="hud-chip" id="fpsChip">60 fps</span>
+      </div>
+
+      <!-- Bottom dock controls -->
+      <nav class="dock" aria-label="Physics and camera controls">
+        <button id="spawnBtn" class="btn btn-dock" type="button">+ Object</button>
+        <button id="burstBtn" class="btn btn-dock" type="button">Burst</button>
+        <button id="gravityBtn" class="btn btn-dock" type="button" aria-pressed="false">Gravity: Off</button>
+        <button id="skeletonBtn" class="btn btn-dock is-active" type="button" aria-pressed="true">Hand Rig</button>
+        <button id="mirrorBtn" class="btn btn-dock is-active" type="button" aria-pressed="true">Mirror</button>
+        <label class="dock-slider" for="dimSlider">
+          <span>Video</span>
+          <input id="dimSlider" type="range" min="0" max="100" value="58" />
+        </label>
+        <button id="resetBtn" class="btn btn-dock" type="button">Reset</button>
+      </nav>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
